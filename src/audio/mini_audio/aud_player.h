@@ -3,7 +3,6 @@
 
 #include <mutex>
 #include <vector>
-#include <memory>
 
 #include "player.h"
 
@@ -43,10 +42,15 @@ public:
 
 private:
     static void check_result(ma_result result, const char* action);
+    static double now_ms();
+
+    bool ensure_engine_ready_locked();
+    bool rebuild_engine_locked();
 
 private:
     bool engine_initialized_;
     bool playing_;
+    bool device_lost_;
     std::mutex mutex_;
     ma_engine engine_;
 };
